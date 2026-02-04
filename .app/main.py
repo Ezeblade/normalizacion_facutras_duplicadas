@@ -8,6 +8,7 @@ sys.path.append(project_root)
 
 from numpy import rint
 import pandas as pd
+
 from config.lectura_archivo import leer_archivo
 from core.reporte_duplicado import armar_reporte_final
 def main ():
@@ -17,8 +18,11 @@ def main ():
     df_sheet_datos = leer_archivo(archivo_excel_1, nombre_sheet_datos)
     
     reporte = armar_reporte_final(df_sheet_datos, col_factura="Factura_Nro", col_monto="Monto")
-    print(reporte)
+    df = pd.DataFrame(reporte)
+    df.to_excel("Reporte_Facturas_Duplicadas.xlsx", index=False, engine ="openpyxl")
+    print("Reporte generado exitosamente.")
 
+    
 
 
 if __name__ == "__main__":
